@@ -103,6 +103,8 @@ const I18N = {
     ph_phone: "e.g. 98XXXXXXXX",
     ph_age: "18 to 35",
     btn_submit: "Submit Free Enquiry",
+    btn_pdf_receipt: "Save Form as PDF Receipt",
+    btn_export_pdf: "Save Leads PDF",
     btn_export: "Export Leads CSV",
     privacy_note: "Privacy Safe: No Aadhaar or bank details are collected on this website. Local entries are saved in your browser and can be exported as CSV for the team's MOBILISATION_LEADS tracker.",
     faq_kicker: "06 · Questions",
@@ -228,6 +230,8 @@ const I18N = {
     ph_phone: "जैसे 98XXXXXXXX",
     ph_age: "18 से 35 वर्ष",
     btn_submit: "निःशुल्क आवेदन भेजें",
+    btn_pdf_receipt: "फॉर्म PDF रसीद सेव करें",
+    btn_export_pdf: "PDF सेव करें",
     btn_export: "CSV एक्सपोर्ट करें",
     privacy_note: "सुरक्षित गोपनीयता: इस वेबसाइट पर आधार या बैंक विवरण नहीं लिया जाता। प्रविष्टियां आपके ब्राउज़र में सुरक्षित रहती हैं और टीम के MOBILISATION_LEADS ट्रैकर के लिए CSV में डाउनलोड हो सकती हैं।",
     faq_kicker: "06 · अक्सर पूछे जाने वाले सवाल",
@@ -353,6 +357,8 @@ const I18N = {
     ph_phone: "যেমন 98XXXXXXXX",
     ph_age: "১৮ থেকে ৩৫ বছর",
     btn_submit: "বিনামূল্যে আবেদন পাঠান",
+    btn_pdf_receipt: "ফর্ম PDF রসিদ সেভ করুন",
+    btn_export_pdf: "PDF সেভ করুন",
     btn_export: "CSV এক্সপোর্ট করুন",
     privacy_note: "গোপনীয়তা সুরক্ষিত: এই ওয়েবসাইটে আধার বা ব্যাংকের তথ্য নেওয়া হয় না। তথ্য আপনার ব্রাউজারে সেভ থাকে এবং টিমের MOBILISATION_LEADS ট্র্যাকারের জন্য CSV আকারে ডাউনলোড করা যায়।",
     faq_kicker: "06 · সাধারণ প্রশ্ন",
@@ -891,8 +897,12 @@ leadForm.addEventListener("submit", async (e) => {
 
   delete record.website_hp;
   record.eligibility_flag = finalFlag;
+  lastSubmittedRecord = record;
   leads.push(record);
   saveLeads(leads);
+
+  const pdfBtn = document.getElementById("download-pdf-btn");
+  pdfBtn?.classList.add("ready");
 
   leadForm.reset();
   blockSelect.innerHTML = `<option value="">${I18N[currentLang].opt_select_dist}</option>`;
@@ -938,3 +948,165 @@ document.getElementById("export-csv-btn").addEventListener("click", () => {
   a.click();
   URL.revokeObjectURL(a.href);
 });
+
+// =========================================================
+// SAVE AS PDF / PRINT — Native Vector A4 (Perfect EN / HI / BN Shaping!)
+// =========================================================
+let lastSubmittedRecord = null;
+const printSheet = document.getElementById("print-sheet");
+
+function escHtml(v) {
+  return String(v ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function getDraftOrLastRecord() {
+  const data = Object.fromEntries(new FormData(leadForm).entries());
+  const draftName = nfc((data.candidate_name || "").trim());
+  const draftPhone = banglaToAsciiDigits(data.phone || "").replace(/\D/g, "");
+  // If user is currently filling the form, print the draft; else fall back to last submitted record
+  if (draftName.length >= 2 || draftPhone.length >= 4) {
+    const ageNum = Number(banglaToAsciiDigits(data.age || "")) || "";
+    const flag = !ageNum ? "PENDING_REVIEW" : ageNum < 18 ? "UNDER_18_REVIEW" : ageNum > 35 ? "OVER_35_REVIEW" : "ELIGIBLE";
+    return {
+      lead_id: "DRAFT",
+      submitted_at: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+      candidate_name: draftName || "-",
+      phone: draftPhone || "-",
+      age: ageNum || "-",
+      gender: data.gender || "-",
+      district: data.district || "-",
+      block: data.block || "-",
+      qualification: data.qualification || "-",
+      interest: data.interest || "GSA - Yes",
+      eligibility_flag: flag,
+    };
+  }
+  return lastSubmittedRecord || getLeads().slice(-1)[0] || null;
+}
+
+function printReceipt(rec) {
+  if (!printSheet || !rec) return;
+  const dict = I18N[currentLang];
+  const titles = {
+    en: { heading: "Free Counselling Enquiry Slip", feeNote: "Fee Status: 100% FREE (₹0 Training, Hostel & Meals for eligible candidates)", privacy: "Privacy Notice: No Aadhaar or bank details are stored online. Please carry original ID & education documents strictly in person during offline counselling.", draft: "DRAFT PREVIEW", saved: "Print / Save PDF ready" },
+    hi: { heading: "निःशुल्क काउंसलिंग पंजीकरण पर्ची", feeNote: "फीस स्थिति: 100% मुफ्त (योग्य अभ्यर्थियों के लिए ₹0 ट्रेनिंग, हॉस्टल और भोजन)", privacy: "गोपनीयता सूचना: ऑनलाइन कोई आधार या बैंक विवरण सेव नहीं किया जाता। कृपया मूल दस्तावेज़ सीधे ऑफलाइन काउंसलिंग में लाएं।", draft: "ड्राफ्ट पूर्वावलोकन", saved: "प्रिंट / PDF सेव करें" },
+    bn: { heading: "বিনামূল্যে কাউন্সেলিং অনুসন্ধান স্লিপ", feeNote: "ফি অবস্থা: 100% বিনামূল্যে (যোগ্য প্রার্থীদের জন্য ₹0 প্রশিক্ষণ, হোস্টেল ও খাবার)", privacy: "গোপনীয়তা বিজ্ঞপ্তি: অনলাইনে কোনো আধার বা ব্যাংকের তথ্য রাখা হয় না। অনুগ্রহ করে আসল নথি সরাসরি অফলাইন কাউন্সেলিংয়ে আনুন।", draft: "খসড়া প্রিভিউ", saved: "প্রিন্ট / PDF সেভ করুন" },
+  }[currentLang];
+  const flagTxt = rec.eligibility_flag === "DRAFT" || rec.eligibility_flag === "PENDING_REVIEW"
+    ? titles.draft
+    : (FLAG_LABELS[currentLang][rec.eligibility_flag] || rec.eligibility_flag);
+  const badgeCls = rec.eligibility_flag === "ELIGIBLE" ? "ps-badge" : "ps-badge warn";
+
+  printSheet.innerHTML = `
+    <div class="ps-card">
+      <div class="ps-header">
+        <div>
+          <h1 class="ps-brand">${escHtml(dict.cs_title)}</h1>
+          <p class="ps-sub">${escHtml(dict.cs_area)}</p>
+        </div>
+        <div class="ps-meta">
+          <div><strong>ID:</strong> ${escHtml(rec.lead_id)}</div>
+          <div>${escHtml(rec.submitted_at)}</div>
+          <span class="${badgeCls}">${escHtml(flagTxt)}</span>
+        </div>
+      </div>
+      <h2 class="ps-title">${escHtml(titles.heading)}</h2>
+      <table class="ps-grid">
+        <tr><th>${escHtml(dict.lbl_name)}</th><td>${escHtml(rec.candidate_name)}</td></tr>
+        <tr><th>${escHtml(dict.lbl_phone)}</th><td>${escHtml(rec.phone)}</td></tr>
+        <tr><th>${escHtml(dict.lbl_age)}</th><td>${escHtml(rec.age)}</td></tr>
+        <tr><th>${escHtml(dict.lbl_gender)}</th><td>${escHtml(rec.gender)}</td></tr>
+        <tr><th>${escHtml(dict.lbl_district)}</th><td>${escHtml(rec.district)}</td></tr>
+        <tr><th>${escHtml(dict.lbl_block)}</th><td>${escHtml(rec.block)}</td></tr>
+        <tr><th>${escHtml(dict.lbl_qual)}</th><td>${escHtml(rec.qualification)}</td></tr>
+        <tr><th>${escHtml(dict.lbl_interest)}</th><td>${escHtml(rec.interest)}</td></tr>
+      </table>
+      <div class="ps-note">
+        <strong>${escHtml(titles.feeNote)}</strong><br/>
+        ${escHtml(titles.privacy)}
+      </div>
+      <div class="ps-foot">
+        <span>26.5859° N, 88.5062° E · HGP4+98Q</span>
+        <span>DDU-GKY West Bengal · ${escHtml(titles.saved)}</span>
+      </div>
+    </div>`;
+
+  const prevTitle = document.title;
+  document.title = `DDUGKY_Enquiry_${String(rec.lead_id).replace(/[^A-Za-z0-9_-]/g, "")}`;
+  window.print();
+  setTimeout(() => { document.title = prevTitle; }, 400);
+}
+
+function printAllLeads() {
+  if (!printSheet) return;
+  const leads = getLeads();
+  if (!leads.length) {
+    const emptyMsg = currentLang === "bn"
+      ? "PDF সেভ করার মতো কোনো সেভ করা তথ্য নেই।"
+      : currentLang === "hi"
+        ? "PDF सेव करने के लिए अभी कोई लीड सेव नहीं है।"
+        : "No enquiries saved yet to export as PDF.";
+    return showFeedback("warn", nfc(emptyMsg));
+  }
+  const dict = I18N[currentLang];
+  const nowStr = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
+  const rowsHtml = leads.map((r, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td>${escHtml(r.lead_id)}</td>
+      <td>${escHtml(r.candidate_name)}</td>
+      <td>${escHtml(r.phone)}</td>
+      <td>${escHtml(r.age)} / ${escHtml(r.gender)}</td>
+      <td>${escHtml(r.district)}</td>
+      <td>${escHtml(r.block)}</td>
+      <td>${escHtml(r.qualification)}</td>
+      <td>${escHtml(r.eligibility_flag)}</td>
+    </tr>`).join("");
+
+  printSheet.innerHTML = `
+    <div class="ps-card">
+      <div class="ps-header">
+        <div>
+          <h1 class="ps-brand">${escHtml(dict.cs_title)}</h1>
+          <p class="ps-sub">${escHtml(dict.cs_area)}</p>
+        </div>
+        <div class="ps-meta">
+          <div><strong>Total Leads:</strong> ${leads.length}</div>
+          <div>${escHtml(nowStr)}</div>
+        </div>
+      </div>
+      <h2 class="ps-title">MOBILISATION_LEADS — Saved Summary Report</h2>
+      <table class="ps-table">
+        <thead>
+          <tr><th>#</th><th>Lead ID</th><th>Name</th><th>Mobile</th><th>Age/Gender</th><th>District</th><th>Block</th><th>Qual</th><th>Status</th></tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+      <div class="ps-note">Zero Aadhaar or bank details stored. Verify original documents strictly offline during counselling.</div>
+    </div>`;
+
+  const prevTitle = document.title;
+  document.title = `WB_GSA_Leads_${new Date().toISOString().slice(0, 10)}`;
+  window.print();
+  setTimeout(() => { document.title = prevTitle; }, 400);
+}
+
+document.getElementById("download-pdf-btn")?.addEventListener("click", () => {
+  const rec = getDraftOrLastRecord();
+  if (!rec) {
+    const msg = currentLang === "bn"
+      ? "আগে ফর্ম পূরণ করুন বা জমা দিন, তারপর PDF সেভ করুন।"
+      : currentLang === "hi"
+        ? "पहले फॉर्म भरें या सबमिट करें, फिर PDF सेव करें।"
+        : "Please fill or submit the enquiry form first to save a PDF receipt.";
+    return showFeedback("warn", nfc(msg));
+  }
+  printReceipt(rec);
+});
+
+document.getElementById("export-pdf-btn")?.addEventListener("click", printAllLeads);

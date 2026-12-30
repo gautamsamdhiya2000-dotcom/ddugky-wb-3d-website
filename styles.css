@@ -962,11 +962,25 @@ main, .footer { position: relative; z-index: 2; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: var(--sp-3);
   padding-top: var(--sp-4);
   border-top: 1px solid var(--line-subtle);
 }
+.lead-tool-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.pdf-receipt-btn.ready {
+  border-color: var(--line-info);
+  background: rgba(56, 189, 248, 0.14);
+  color: #e0f2fe;
+}
 .lead-count { font-size: var(--fs-xs); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+/* Dedicated Print / Save-as-PDF Surface (hidden on screen) */
+.print-sheet { display: none; }
 
 /* ==========================================================================
    CHAPTER 7: FAQ Accordion
@@ -1239,6 +1253,7 @@ main, .footer { position: relative; z-index: 2; }
 
   .locations-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lead-tools { flex-direction: column; align-items: stretch; text-align: center; }
+  .lead-tool-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
 
   .sv-tabs, .sv-actions {
     width: 100%;
@@ -1257,4 +1272,169 @@ main, .footer { position: relative; z-index: 2; }
 }
 @media (max-width: 380px) {
   .locations-grid { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   PRINT / SAVE AS PDF — Crisp Vector A4 Layout (EN / HI / BN Safe!)
+   ========================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 14mm;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-family: var(--font-body) !important;
+    overflow: visible !important;
+  }
+
+  .skip-link,
+  .scroll-progress,
+  #bg-canvas,
+  .vignette,
+  .geo-hud,
+  .navbar,
+  .mobile-menu,
+  main,
+  .footer {
+    display: none !important;
+  }
+
+  .print-sheet {
+    display: block !important;
+    color: #0f172a !important;
+    background: #ffffff !important;
+    padding: 0;
+  }
+
+  .ps-card {
+    border: 1.5px solid #0f172a;
+    border-radius: 10px;
+    padding: 20px 22px;
+  }
+
+  .ps-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    border-bottom: 2px solid #f59e0b;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+
+  .ps-brand {
+    font-family: var(--font-display);
+    font-size: 18pt;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 3px;
+  }
+
+  .ps-sub {
+    font-size: 9.5pt;
+    color: #334155;
+    margin: 0;
+  }
+
+  .ps-meta {
+    text-align: right;
+    font-size: 9pt;
+    color: #334155;
+    white-space: nowrap;
+  }
+
+  .ps-badge {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 8.5pt;
+    font-weight: 700;
+    border: 1px solid #059669;
+    color: #065f46;
+    background: #ecfdf5;
+  }
+
+  .ps-badge.warn {
+    border-color: #d97706;
+    color: #92400e;
+    background: #fffbeb;
+  }
+
+  .ps-title {
+    font-family: var(--font-display);
+    font-size: 13pt;
+    font-weight: 700;
+    margin: 0 0 12px;
+    color: #0f172a;
+  }
+
+  .ps-grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+  }
+
+  .ps-grid th,
+  .ps-grid td {
+    border: 1px solid #cbd5e1;
+    padding: 8px 10px;
+    font-size: 10pt;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .ps-grid th {
+    width: 34%;
+    background: #f1f5f9;
+    font-weight: 600;
+    color: #1e293b;
+  }
+
+  .ps-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+  }
+
+  .ps-table th,
+  .ps-table td {
+    border: 1px solid #cbd5e1;
+    padding: 5px 6px;
+    font-size: 8pt;
+    text-align: left;
+    word-break: break-word;
+  }
+
+  .ps-table th {
+    background: #0f172a;
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .ps-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+  }
+
+  .ps-note {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-left: 3px solid #f59e0b;
+    background: #fffbeb;
+    font-size: 8.8pt;
+    color: #1e293b;
+  }
+
+  .ps-foot {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 22px;
+    padding-top: 10px;
+    border-top: 1px dashed #94a3b8;
+    font-size: 8.5pt;
+    color: #475569;
+  }
 }

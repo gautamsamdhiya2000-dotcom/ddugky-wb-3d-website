@@ -31,6 +31,7 @@
         "alternateName": "DDU-GKY West Bengal",
         "description": "Free residential GSA skill training center under DDU-GKY at Balai Gachh (HGP4+98Q, Rajganj, Jalpaiguri, WB 735135). Serving rural youth aged 18-35 from Alipurduar, Cooch Behar, Malda, Uttar Dinajpur, and Darjeeling (incl. Siliguri).",
         "url": "https://gautamsamdhiya2000-dotcom.github.io/ddugky-wb-3d-website/",
+        "hasMap": "https://www.google.com/maps/place/DDU-GKY+Skill+Training+Center+-+Balai+Gachh/@26.5859375,88.5058125,17z/data=!3m1!4b1!4m6!3m5!1s0x88f04a064a0311c3:0xc2d326fd48b053fe!8m2!3d26.5859375!4d88.5058125!16s%2Fg%2F11_2sgkzx9",
         "image": "https://gautamsamdhiya2000-dotcom.github.io/ddugky-wb-3d-website/assets/hero_poster.jpg",
         "address": {
           "@type": "PostalAddress",
@@ -500,13 +501,21 @@
 
           <button type="submit" id="submit-btn" class="btn btn-gold btn-lg btn-block" data-i18n="btn_submit">Submit Free Enquiry</button>
 
+          <button type="button" id="download-pdf-btn" class="btn btn-glass btn-block pdf-receipt-btn">
+            <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+            <span data-i18n="btn_pdf_receipt">Save Form as PDF Receipt</span>
+          </button>
+
           <p class="privacy-note" data-i18n="privacy_note">
             Privacy Safe: No Aadhaar or bank details are collected on this website. Local entries are saved in your browser and can be exported as CSV for the team's MOBILISATION_LEADS tracker.
           </p>
 
           <div class="lead-tools">
             <span id="lead-count" class="lead-count" role="status">Saved locally: 0</span>
-            <button type="button" id="export-csv-btn" class="btn btn-glass btn-sm" data-i18n="btn_export">Export Leads CSV</button>
+            <div class="lead-tool-btns">
+              <button type="button" id="export-pdf-btn" class="btn btn-glass btn-sm" data-i18n="btn_export_pdf">Save Leads PDF</button>
+              <button type="button" id="export-csv-btn" class="btn btn-glass btn-sm" data-i18n="btn_export">Export Leads CSV</button>
+            </div>
           </div>
         </form>
       </div>
@@ -558,7 +567,7 @@
             </div>
             <div class="sv-actions">
               <a id="sv-launch-btn" class="btn btn-gold btn-sm" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=26.585853,88.506155" target="_blank" rel="noopener noreferrer" data-i18n="sv_launch">Open Live Street View</a>
-              <a id="open-maps-btn" class="btn btn-glass btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=26.585853,88.506155" target="_blank" rel="noopener noreferrer" data-i18n="cs_open_map">Directions in Maps</a>
+              <a id="open-maps-btn" class="btn btn-glass btn-sm" href="https://www.google.com/maps/place/DDU-GKY+Skill+Training+Center+-+Balai+Gachh/@26.5859375,88.5058125,17z/data=!3m1!4b1!4m6!3m5!1s0x88f04a064a0311c3:0xc2d326fd48b053fe!8m2!3d26.5859375!4d88.5058125!16s%2Fg%2F11_2sgkzx9" target="_blank" rel="noopener noreferrer" data-i18n="cs_open_map">Directions in Maps</a>
             </div>
           </div>
 
@@ -613,6 +622,9 @@
       <div class="muted small" data-i18n="foot_priv">Imagery: NASA Blue Marble · Satellite Tiles © Esri · Powered by Three.js</div>
     </div>
   </footer>
+
+  <!-- Dedicated A4 Print / Save-as-PDF Receipt & Leads Summary (hidden on screen) -->
+  <section id="print-sheet" class="print-sheet" aria-hidden="true"></section>
 
   <script type="module" src="scene3d.js"></script>
   <script type="module" src="app.js"></script>

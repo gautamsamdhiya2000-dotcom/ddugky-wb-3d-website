@@ -15,7 +15,7 @@ export const CENTER_CONFIG = {
   lat: 26.585853,
   lon: 88.506155,
   plusCode: "HGP4+98Q",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=26.585853,88.506155",
+  mapsUrl: "https://www.google.com/maps/place/DDU-GKY+Skill+Training+Center+-+Balai+Gachh/@26.5859375,88.5058125,17z/data=!3m1!4b1!4m6!3m5!1s0x88f04a064a0311c3:0xc2d326fd48b053fe!8m2!3d26.5859375!4d88.5058125!16s%2Fg%2F11_2sgkzx9",
   streetViewUrl: "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=26.585853,88.506155",
   shortMapsUrl: "https://maps.app.goo.gl/VqSro7WvvDoQXnnt6",
   embedSatelliteUrl: "https://maps.google.com/maps?q=26.585853,88.506155&t=k&z=19&ie=UTF8&iwloc=&output=embed",
