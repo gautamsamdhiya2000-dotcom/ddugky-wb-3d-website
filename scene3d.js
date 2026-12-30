@@ -8,8 +8,8 @@
  */
 
 export const CENTER_CONFIG = {
-  name: "DDU-GKY Center · Balai Gachh",
-  nameHi: "DDU-GKY केंद्र · बलाई गाछ",
+  name: "DDU-GKY Skill Training Center - Balai Gachh",
+  nameHi: "DDU-GKY स्किल ट्रेनिंग सेंटर - बलाई गाछ",
   area: "HGP4+98Q, Balai Gachh, Majhiali GP, Rajganj, Jalpaiguri, WB 735135",
   areaHi: "HGP4+98Q, बलाई गाछ, मझियाली GP, राजगंज, जलपाईगुड़ी, पश्चिम बंगाल 735135",
   lat: 26.585853,
