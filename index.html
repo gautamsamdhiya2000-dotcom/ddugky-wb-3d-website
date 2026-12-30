@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#040712" />
+  <title>DDU-GKY West Bengal (5 Target Districts) — Balai Gachh Center &amp; Free GSA Training</title>
+  <meta name="description" content="Free residential GSA skill training under DDU-GKY for 5 West Bengal target districts (Alipurduar, Cooch Behar, Malda, Uttar Dinajpur, Darjeeling). Center at Balai Gachh, WB 735135." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#hero" class="skip-link">Skip to content</a>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Live orbital telemetry HUD + attribution -->
+  <div id="geo-hud" class="geo-hud" role="status" aria-live="polite">
+    <div class="geo-hud-top">
+      <span class="geo-dot" aria-hidden="true"></span>
+      <span id="hud-alt" class="hud-alt">ALT 14,200 KM</span>
+    </div>
+    <div id="hud-label" class="hud-label">SPACE ORBIT · INDIA</div>
+    <div class="hud-attr">NASA Blue Marble · Tiles © Esri</div>
+  </div>
+
+  <!-- Minimal glass navbar -->
+  <header class="navbar" id="navbar">
+    <a href="#hero" class="brand" aria-label="DDU-GKY Home">
+      <span class="brand-mark" aria-hidden="true">D</span>
+      <span class="brand-text">
+        <strong>DDU-GKY · WB</strong>
+        <small data-i18n="nav_sub">Balai Gachh · 5 Districts</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#program" data-i18n="nav_program">Program</a>
+      <a href="#eligibility" data-i18n="nav_eligibility">Eligibility</a>
+      <a href="#locations" data-i18n="nav_locations">5 Districts</a>
+      <a href="#streetview" data-i18n="nav_streetview">Street View</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch language between English and Hindi">
+        <span class="lang-pill active" data-opt="en">EN</span>
+        <span class="lang-pill" data-opt="hi">हिं</span>
+      </button>
+      <a href="#apply" class="btn btn-gold btn-sm nav-apply-btn" data-i18n="nav_cta">Apply Free</a>
+      <button type="button" id="menu-toggle" class="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile Navigation" aria-hidden="true">
+    <a href="#program" data-i18n="nav_program">Program</a>
+    <a href="#eligibility" data-i18n="nav_eligibility">Eligibility</a>
+    <a href="#locations" data-i18n="nav_locations">5 Districts</a>
+    <a href="#streetview" data-i18n="nav_streetview">Street View</a>
+    <a href="#faq" data-i18n="nav_faq">FAQ</a>
+    <a href="#apply" class="btn btn-gold btn-block mobile-menu-cta" data-i18n="nav_cta">Apply Free</a>
+  </nav>
+
+  <main>
+    <!-- CHAPTER 1: Editorial 2-Column Hero -->
+    <section id="hero" class="section hero" data-scene="0">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_badge">New Batch Enrolling · 5 WB Target Districts</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n="hero_title">
+            Build Your Career With Free Residential <span class="accent-text">GSA</span> Training
+          </h1>
+
+          <p class="hero-desc" data-i18n="hero_desc">
+            Scroll down to fly live from NASA satellite orbit straight into our Balai Gachh center building (WB 735135) — free training, hostel, meals, uniform, and placement guidance.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#apply" class="btn btn-gold btn-lg" data-i18n="hero_cta_primary">Register Interest Free</a>
+            <a href="#streetview" class="btn btn-glass btn-lg" data-i18n="hero_cta_map">See Building &amp; Street View</a>
+          </div>
+
+          <div class="hero-stats" aria-label="Key program facts">
+            <div class="stat-item">
+              <span class="stat-val accent-text">₹0</span>
+              <span class="stat-label" data-i18n="hl_fee">Training &amp; Hostel Fee</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val info-text">18–35</span>
+              <span class="stat-label" data-i18n="hl_age">Eligible Age (Yrs)</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">5</span>
+              <span class="stat-label" data-i18n="hl_districts">WB Target Districts</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-video-shell" id="hero-video-shell">
+            <div class="video-stage">
+              <video
+                id="hero-video"
+                class="hero-video"
+                src="assets/hero_banner.mp4"
+                poster="assets/hero_poster.jpg"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+              ></video>
+
+              <div class="video-top-badges">
+                <span class="video-live-pill">
+                  <span class="pulse-dot" aria-hidden="true"></span>
+                  <span data-i18n="vid_badge">DDU-GKY · North Bengal Film</span>
+                </span>
+              </div>
+
+              <div class="video-progress-track" aria-hidden="true">
+                <div id="video-progress-bar" class="video-progress-bar"></div>
+              </div>
+            </div>
+
+            <div class="video-overlay-bar">
+              <div class="video-caption-wrap" aria-live="polite">
+                <div id="video-caption" class="video-caption">North Bengal Residential Campus</div>
+              </div>
+
+              <div class="video-controls">
+                <button type="button" id="vid-play-btn" class="vid-ctrl-btn" aria-label="Pause or play video">
+                  <span id="vid-play-icon" aria-hidden="true">
+                    <svg class="icon-svg sm" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                  </span>
+                </button>
+                <button type="button" id="vid-sound-btn" class="vid-ctrl-btn vid-sound-btn" aria-label="Toggle video audio">
+                  <span id="vid-sound-icon" aria-hidden="true">
+                    <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                  </span>
+                  <span id="vid-sound-text" data-i18n="vid_sound_on">Sound On</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="scroll-hint-line" aria-hidden="true">
+            <span data-i18n="scroll_hint">Scroll to zoom from space to center building</span>
+            <svg class="icon-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: Program Matrix (Hairline Editorial Grid) -->
+    <section id="program" class="section" data-scene="1">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="prog_kicker">01 · What You Get</span>
+          <h2 data-i18n="prog_title">Everything Covered Under the <span class="accent-text">GSA</span> Residential Batch</h2>
+          <p data-i18n="prog_desc">Designed so rural youth can focus completely on skills, discipline, and job readiness without financial burden.</p>
+        </div>
+
+        <div class="surface-panel program-panel reveal">
+          <div class="feature-grid">
+            <article class="feature-item">
+              <div class="feature-ico" aria-hidden="true">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </div>
+              <h3 data-i18n="f1_t">100% Free Skill Training</h3>
+              <p data-i18n="f1_d">Industry-aligned GSA curriculum combining classroom instruction, soft skills, and practical sessions.</p>
+            </article>
+            <article class="feature-item">
+              <div class="feature-ico info" aria-hidden="true">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M2 18h20"/></svg>
+              </div>
+              <h3 data-i18n="f2_t">Free Residential Hostel</h3>
+              <p data-i18n="f2_d">Safe residential hostel facility with structured daily routines, attendance tracking, and warden support.</p>
+            </article>
+            <article class="feature-item">
+              <div class="feature-ico" aria-hidden="true">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+              </div>
+              <h3 data-i18n="f3_t">Daily Meals Included</h3>
+              <p data-i18n="f3_d">Balanced daily meals throughout the residential training period at zero cost to trainees.</p>
+            </article>
+            <article class="feature-item">
+              <div class="feature-ico info" aria-hidden="true">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              </div>
+              <h3 data-i18n="f4_t">Uniform &amp; Study Kit</h3>
+              <p data-i18n="f4_d">Training materials, learning guides, and uniform support provided upon batch onboarding.</p>
+            </article>
+            <article class="feature-item">
+              <div class="feature-ico" aria-hidden="true">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </div>
+              <h3 data-i18n="f5_t">Recognized Certification</h3>
+              <p data-i18n="f5_d">Assessment and certification support subject to completing training and attendance requirements.</p>
+            </article>
+            <article class="feature-item">
+              <div class="feature-ico info" aria-hidden="true">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              </div>
+              <h3 data-i18n="f6_t">Placement Guidance</h3>
+              <p data-i18n="f6_d">Interview preparation, career counselling, and job placement assistance after course completion.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: Eligibility Self-Check -->
+    <section id="eligibility" class="section" data-scene="2">
+      <div class="container narrow">
+        <div class="section-head centered reveal">
+          <span class="kicker" data-i18n="elig_kicker">02 · Quick Self-Check</span>
+          <h2 data-i18n="elig_title">Check If You Are <span class="info-text">Eligible</span> in 10 Seconds</h2>
+          <p data-i18n="elig_desc">Answer three quick questions below before submitting your enquiry. Final verification happens offline during counselling.</p>
+        </div>
+
+        <div class="surface-panel checker-card reveal">
+          <div class="checker-row">
+            <span class="checker-q" data-i18n="eq1">1. Is your age between 18 and 35 years?</span>
+            <div class="toggle-group" data-key="age">
+              <button type="button" class="chip-btn" data-val="yes" data-i18n="yes">Yes</button>
+              <button type="button" class="chip-btn" data-val="no" data-i18n="no">No</button>
+            </div>
+          </div>
+
+          <div class="checker-row">
+            <span class="checker-q" data-i18n="eq2">2. Are you from Alipurduar, Cooch Behar, Malda, Uttar Dinajpur, or Darjeeling (WB)?</span>
+            <div class="toggle-group" data-key="rural">
+              <button type="button" class="chip-btn" data-val="yes" data-i18n="yes">Yes</button>
+              <button type="button" class="chip-btn" data-val="no" data-i18n="no">No</button>
+            </div>
+          </div>
+
+          <div class="checker-row">
+            <span class="checker-q" data-i18n="eq3">3. Do you have basic ID &amp; education documents ready for counselling?</span>
+            <div class="toggle-group" data-key="docs">
+              <button type="button" class="chip-btn" data-val="yes" data-i18n="yes">Yes</button>
+              <button type="button" class="chip-btn" data-val="no" data-i18n="collecting">Still Collecting</button>
+            </div>
+          </div>
+
+          <div id="checker-result" class="checker-result" role="status" aria-live="polite" data-i18n="elig_prompt">
+            Select your answers above to see your readiness status.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: Admission Journey Stepper -->
+    <section id="journey" class="section" data-scene="2">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="jour_kicker">03 · Admission Journey</span>
+          <h2 data-i18n="jour_title">Four Simple Steps to Join the <span class="accent-text">First Batch</span></h2>
+          <p data-i18n="jour_desc">Transparent, paper-light onboarding — zero fees, zero Aadhaar uploaded online.</p>
+        </div>
+
+        <div class="stepper-grid reveal">
+          <div class="step-item">
+            <span class="step-num-badge" aria-hidden="true">01</span>
+            <h3 data-i18n="s1_t">Online Enquiry</h3>
+            <p data-i18n="s1_d">Submit only your name, mobile number, age, district, and qualification below.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num-badge" aria-hidden="true">02</span>
+            <h3 data-i18n="s2_t">Free Counselling Call</h3>
+            <p data-i18n="s2_d">Our West Bengal mobilisation team calls within 24 hours to explain batch and hostel details.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num-badge" aria-hidden="true">03</span>
+            <h3 data-i18n="s3_t">Offline Document Check</h3>
+            <p data-i18n="s3_d">Bring original ID, ration/family proof, and marksheet directly to the counselling camp.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num-badge" aria-hidden="true">04</span>
+            <h3 data-i18n="s4_t">Batch &amp; Hostel Join</h3>
+            <p data-i18n="s4_d">Complete onboarding at Balai Gachh center, receive your bed &amp; kit, and start learning.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: 5 Official Target Districts Directory -->
+    <section id="locations" class="section" data-scene="3">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="loc_kicker">04 · Student Intake Area</span>
+          <h2 data-i18n="loc_title">5 Target Districts Across <span class="info-text">North Bengal</span></h2>
+          <p data-i18n="loc_desc">Per the official DDU-GKY West Bengal Target Area map, rural youth from these 5 districts can apply for our residential batch.</p>
+        </div>
+
+        <div class="surface-panel districts-panel reveal">
+          <div class="district-strip" id="district-strip">
+            <div class="dist-badge"><span class="dist-num">01</span><strong data-i18n="d_alipurduar">Alipurduar</strong></div>
+            <div class="dist-badge"><span class="dist-num">02</span><strong data-i18n="d_coochbehar">Cooch Behar</strong></div>
+            <div class="dist-badge"><span class="dist-num">03</span><strong data-i18n="d_malda">Malda</strong></div>
+            <div class="dist-badge"><span class="dist-num">04</span><strong data-i18n="d_uttardinajpur">Uttar Dinajpur</strong></div>
+            <div class="dist-badge"><span class="dist-num">05</span><strong data-i18n="d_darjeeling">Darjeeling (incl. Siliguri)</strong></div>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter target districts">
+            <button type="button" class="filter-pill active" data-dist="all" data-i18n="loc_all">All 5 Districts</button>
+            <button type="button" class="filter-pill" data-dist="alipurduar" data-i18n="d_alipurduar">Alipurduar</button>
+            <button type="button" class="filter-pill" data-dist="coochbehar" data-i18n="d_coochbehar">Cooch Behar</button>
+            <button type="button" class="filter-pill" data-dist="malda" data-i18n="d_malda">Malda</button>
+            <button type="button" class="filter-pill" data-dist="uttardinajpur" data-i18n="d_uttardinajpur">Uttar Dinajpur</button>
+            <button type="button" class="filter-pill" data-dist="darjeeling" data-i18n="d_darjeeling_short">Darjeeling</button>
+          </div>
+
+          <div id="locations-grid" class="locations-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: Privacy-Safe Admission Form -->
+    <section id="apply" class="section" data-scene="4">
+      <div class="container narrow">
+        <div class="section-head centered reveal">
+          <span class="kicker" data-i18n="form_kicker">05 · Register Free</span>
+          <h2 data-i18n="form_title">Reserve Your Seat for <span class="accent-text">Counselling</span></h2>
+          <p data-i18n="form_desc">No Aadhaar number is collected online. Documents are verified strictly in person during counselling.</p>
+        </div>
+
+        <form id="lead-form" class="surface-panel form-card reveal" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name"><span data-i18n="lbl_name">Candidate Full Name</span><span class="req" aria-hidden="true">*</span></label>
+              <input id="f-name" name="candidate_name" type="text" maxlength="80" placeholder="Enter full name" data-i18n-placeholder="ph_name" required aria-required="true" autocomplete="name" />
+            </div>
+
+            <div class="field">
+              <label for="f-phone"><span data-i18n="lbl_phone">Mobile Number (10 digits)</span><span class="req" aria-hidden="true">*</span></label>
+              <input id="f-phone" name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="e.g. 98XXXXXXXX" data-i18n-placeholder="ph_phone" required aria-required="true" autocomplete="tel" />
+            </div>
+
+            <div class="field">
+              <label for="f-age"><span data-i18n="lbl_age">Age (Years)</span><span class="req" aria-hidden="true">*</span></label>
+              <input id="f-age" name="age" type="number" min="14" max="60" placeholder="18 to 35" data-i18n-placeholder="ph_age" required aria-required="true" />
+            </div>
+
+            <div class="field">
+              <label for="f-gender"><span data-i18n="lbl_gender">Gender</span><span class="req" aria-hidden="true">*</span></label>
+              <select id="f-gender" name="gender" required aria-required="true">
+                <option value="" data-i18n="opt_select">Select</option>
+                <option value="Female" data-i18n="opt_female">Female</option>
+                <option value="Male" data-i18n="opt_male">Male</option>
+                <option value="Other" data-i18n="opt_other">Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="f-district"><span data-i18n="lbl_district">Target District</span><span class="req" aria-hidden="true">*</span></label>
+              <select id="f-district" name="district" required aria-required="true">
+                <option value="" data-i18n="opt_select">Select</option>
+                <option value="Alipurduar" data-i18n="d_alipurduar">Alipurduar</option>
+                <option value="Cooch Behar" data-i18n="d_coochbehar">Cooch Behar</option>
+                <option value="Malda" data-i18n="d_malda">Malda</option>
+                <option value="Uttar Dinajpur" data-i18n="d_uttardinajpur">Uttar Dinajpur</option>
+                <option value="Darjeeling" data-i18n="d_darjeeling">Darjeeling (incl. Siliguri)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="f-block"><span data-i18n="lbl_block">Block / Area</span><span class="req" aria-hidden="true">*</span></label>
+              <select id="f-block" name="block" required aria-required="true">
+                <option value="" data-i18n="opt_select_dist">Select District First</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="f-qual"><span data-i18n="lbl_qual">Highest Qualification</span><span class="req" aria-hidden="true">*</span></label>
+              <select id="f-qual" name="qualification" required aria-required="true">
+                <option value="" data-i18n="opt_select">Select</option>
+                <option value="8th" data-i18n="opt_q8">8th Pass</option>
+                <option value="10th" data-i18n="opt_q10">10th Pass</option>
+                <option value="12th" data-i18n="opt_q12">12th Pass</option>
+                <option value="Graduate" data-i18n="opt_qgrad">Graduate / Above</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="f-interest" data-i18n="lbl_interest">Preferred Area</label>
+              <select id="f-interest" name="interest">
+                <option value="GSA - Yes" data-i18n="opt_int_gsa">GSA Residential Batch</option>
+                <option value="Need Counselling" data-i18n="opt_int_counsel">Need Free Counselling First</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="form-feedback" class="feedback hidden" role="alert" aria-live="assertive"></div>
+
+          <button type="submit" class="btn btn-gold btn-lg btn-block" data-i18n="btn_submit">Submit Free Enquiry</button>
+
+          <p class="privacy-note" data-i18n="privacy_note">
+            Privacy Safe: No Aadhaar or bank details are collected on this website. Local entries are saved in your browser and can be exported as CSV for the team's MOBILISATION_LEADS tracker.
+          </p>
+
+          <div class="lead-tools">
+            <span id="lead-count" class="lead-count" role="status">Saved locally: 0</span>
+            <button type="button" id="export-csv-btn" class="btn btn-glass btn-sm" data-i18n="btn_export">Export Leads CSV</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- CHAPTER 7: Clean Hairline FAQ -->
+    <section id="faq" class="section section-compact" data-scene="4">
+      <div class="container narrow">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="faq_kicker">06 · Questions</span>
+          <h2 data-i18n="faq_title">Frequently Asked <span class="info-text">Questions</span></h2>
+        </div>
+
+        <div class="faq-list reveal" id="faq-list">
+          <details class="faq-item">
+            <summary data-i18n="fq1_q">Is there any fee for registration, training, or hostel?</summary>
+            <p data-i18n="fq1_a">No. DDU-GKY training, residential hostel, daily meals, and basic learning support are free for eligible candidates.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="fq2_q">Do I need to upload my Aadhaar card on this website?</summary>
+            <p data-i18n="fq2_a">No. For your safety, never share Aadhaar on public web forms. Documents are verified strictly offline during counselling.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="fq3_q">Which districts can apply for this batch?</summary>
+            <p data-i18n="fq3_a">Rural youth aged 18–35 years from the 5 official West Bengal target districts: Alipurduar, Cooch Behar, Malda, Uttar Dinajpur, and Darjeeling (incl. Siliguri).</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="fq4_q">Where is the residential training center located?</summary>
+            <p data-i18n="fq4_a">Balai Gachh (HGP4+98Q), Majhiali GP, Rajganj Block, Jalpaiguri, West Bengal 735135 — scroll to Street View below to see the exact satellite building view and directions.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 8 (FINALE): Street View & Building Showcase -->
+    <section id="streetview" class="section streetview-section" data-scene="4">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="sv_kicker">07 · Arrival · Street View &amp; Building</span>
+          <h2 data-i18n="sv_title">You Have Arrived at <span class="accent-text">Balai Gachh Center</span></h2>
+          <p data-i18n="sv_desc">Switch between Live Satellite Building Map and Google Street View 360° mode, or open directions directly in Google Maps.</p>
+        </div>
+
+        <div class="surface-panel sv-shell reveal">
+          <div class="sv-toolbar">
+            <div class="sv-tabs" role="tablist" aria-label="Map view mode">
+              <button type="button" id="sv-tab-sat" class="filter-pill active" data-mode="sat" data-i18n="sv_tab_sat">Live Building Satellite</button>
+              <button type="button" id="sv-tab-pano" class="filter-pill" data-mode="pano" data-i18n="sv_tab_pano">Street View 360°</button>
+            </div>
+            <div class="sv-actions">
+              <a id="sv-launch-btn" class="btn btn-gold btn-sm" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=26.585853,88.506155" target="_blank" rel="noopener noreferrer" data-i18n="sv_launch">Open Live Street View</a>
+              <a id="open-maps-btn" class="btn btn-glass btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=26.585853,88.506155" target="_blank" rel="noopener noreferrer" data-i18n="cs_open_map">Directions in Maps</a>
+            </div>
+          </div>
+
+          <div class="sv-grid">
+            <div class="sv-frame-wrap">
+              <iframe
+                id="sv-iframe"
+                class="sv-iframe"
+                title="DDU-GKY Balai Gachh Building Live Map"
+                src="https://maps.google.com/maps?q=26.585853,88.506155&amp;t=k&amp;z=19&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+              <div id="sv-pano-note" class="sv-pano-note hidden" data-i18n="sv_pano_note">
+                If rural Street View car imagery is blank here, click "Open Live Street View" or switch back to "Live Building Satellite".
+              </div>
+            </div>
+
+            <aside class="sv-card">
+              <div class="sv-rooftop-preview">
+                <img src="assets/textures/sat_building_zoom.jpg" alt="Close-up aerial rooftop satellite view of Balai Gachh HGP4+98Q" loading="lazy" />
+                <div class="sat-pin-overlay" aria-hidden="true">
+                  <span class="sat-pin-pulse"></span>
+                  <span class="sat-pin-dot"></span>
+                </div>
+                <span class="sat-mini-attr">z=18 · Tiles © Esri</span>
+              </div>
+
+              <div class="sv-meta">
+                <span class="kicker" data-i18n="cs_kicker">Exact Center Building GPS</span>
+                <h3 data-i18n="cs_title">DDU-GKY Center · Balai Gachh</h3>
+                <p class="muted" data-i18n="cs_area">HGP4+98Q, Balai Gachh, Majhiali GP, Rajganj, Jalpaiguri, WB 735135</p>
+                <div class="center-coords" id="center-coords">26.5859° N, 88.5062° E</div>
+                <p class="sv-photo-hint" data-i18n="sv_photo_hint">
+                  Tip: Share a daylight front-facade photo of your building anytime to showcase it right here beside Street View.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong data-i18n="foot_title">DDU-GKY · Balai Gachh Center (West Bengal)</strong>
+        <p class="muted small" data-i18n="foot_note">Free GSA Residential Skill Training · 5 Target Districts Enrolling</p>
+      </div>
+      <div class="muted small" data-i18n="foot_priv">Imagery: NASA Blue Marble · Satellite Tiles © Esri · Powered by Three.js</div>
+    </div>
+  </footer>
+
+  <script type="module" src="scene3d.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

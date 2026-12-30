@@ -1,0 +1,21 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.bak
+*.tmp
+
+# Secrets & environment
+.env
+.env.*
+*.pem
+*.key
+
+# NEVER commit exported candidate leads or raw PII!
+*.csv
+*.xlsx
+*.xls
+*.sql
+leads_*
+backups/
