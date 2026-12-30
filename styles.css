@@ -947,6 +947,8 @@ main, .footer { position: relative; z-index: 2; }
   font-weight: 500;
 }
 .feedback.hidden { display: none; }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.btn[disabled] { opacity: 0.65; cursor: wait; transform: none !important; }
 .feedback.ok { background: var(--ok-bg); border: 1px solid rgba(52, 211, 153, 0.45); color: #a7f3d0; }
 .feedback.warn { background: var(--warn-bg); border: 1px solid rgba(251, 191, 36, 0.45); color: #fde68a; }
 .feedback.err { background: var(--err-bg); border: 1px solid rgba(251, 113, 133, 0.45); color: #fecdd3; }

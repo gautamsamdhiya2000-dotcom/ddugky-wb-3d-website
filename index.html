@@ -405,7 +405,13 @@
 
           <div id="form-feedback" class="feedback hidden" role="alert" aria-live="assertive"></div>
 
-          <button type="submit" class="btn btn-gold btn-lg btn-block" data-i18n="btn_submit">Submit Free Enquiry</button>
+          <!-- Anti-spam honeypot field (leave empty) -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="f-hp">Leave blank</label>
+            <input id="f-hp" name="website_hp" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn btn-gold btn-lg btn-block" data-i18n="btn_submit">Submit Free Enquiry</button>
 
           <p class="privacy-note" data-i18n="privacy_note">
             Privacy Safe: No Aadhaar or bank details are collected on this website. Local entries are saved in your browser and can be exported as CSV for the team's MOBILISATION_LEADS tracker.

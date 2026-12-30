@@ -851,37 +851,64 @@ leadForm.addEventListener("submit", async (e) => {
     qualification: data.qualification,
     interest: data.interest || "GSA - Yes",
     eligibility_flag: eligFlag,
+    lang_used: currentLang,
     source: "3D Web Portal",
+    website_hp: data.website_hp || "",
   };
 
-  leads.push(record);
-  saveLeads(leads);
+  let sentOnline = false;
+  let finalFlag = eligFlag;
+  const submitBtn = document.getElementById("submit-btn");
 
   if (WEBHOOK_URL) {
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.setAttribute("aria-busy", "true");
+    }
     try {
-      await fetch(WEBHOOK_URL, {
+      const resp = await fetch(WEBHOOK_URL, {
         method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(record),
       });
+      if (resp.ok) {
+        const resJson = await resp.json().catch(() => null);
+        if (resJson && resJson.ok) {
+          sentOnline = true;
+          if (resJson.eligibility_flag) finalFlag = resJson.eligibility_flag;
+          if (resJson.lead_id && resJson.lead_id !== "IGNORED") record.lead_id = resJson.lead_id;
+        }
+      }
     } catch (err) {
-      console.warn("Webhook send failed; saved locally:", err);
+      console.warn("Online backend unreachable; saved locally as backup:", err);
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.removeAttribute("aria-busy");
+      }
     }
   }
+
+  delete record.website_hp;
+  record.eligibility_flag = finalFlag;
+  leads.push(record);
+  saveLeads(leads);
 
   leadForm.reset();
   blockSelect.innerHTML = `<option value="">${I18N[currentLang].opt_select_dist}</option>`;
 
-  if (eligFlag === "ELIGIBLE") {
+  if (finalFlag === "ELIGIBLE") {
+    const syncNote = sentOnline
+      ? (currentLang === "bn" ? " (অনলাইন ডাটাবেসে সেভ হয়েছে)" : currentLang === "hi" ? " (ऑनलाइन डेटाबेस में सेव)" : " (Synced online)")
+      : "";
     const okMsg = currentLang === "bn"
-      ? `ধন্যবাদ ${name}! আপনার বিনামূল্যে অনুসন্ধান জমা হয়েছে (ID: ${record.lead_id})। ২৪ ঘণ্টার মধ্যে আমাদের টিম যোগাযোগ করবে।`
+      ? `ধন্যবাদ ${name}! আপনার বিনামূল্যে অনুসন্ধান জমা হয়েছে (ID: ${record.lead_id})${syncNote}। ২৪ ঘণ্টার মধ্যে আমাদের টিম যোগাযোগ করবে।`
       : currentLang === "hi"
-        ? `धन्यवाद ${name}! आपकी फ्री पूछताछ दर्ज हो गई (ID: ${record.lead_id})। हमारी टीम 24 घंटे में संपर्क करेगी।`
-        : `Thank you ${name}! Your free enquiry is saved (ID: ${record.lead_id}). Our team will follow up within 24 hours.`;
+        ? `धन्यवाद ${name}! आपकी फ्री पूछताछ दर्ज हो गई (ID: ${record.lead_id})${syncNote}। हमारी टीम 24 घंटे में संपर्क करेगी।`
+        : `Thank you ${name}! Your free enquiry is saved (ID: ${record.lead_id})${syncNote}. Our team will follow up within 24 hours.`;
     showFeedback("ok", nfc(okMsg));
   } else {
-    const flagLabel = FLAG_LABELS[currentLang][eligFlag] || eligFlag;
+    const flagLabel = FLAG_LABELS[currentLang][finalFlag] || finalFlag;
     const warnMsg = currentLang === "bn"
       ? `তথ্য জমা হয়েছে (ID: ${record.lead_id} · অবস্থা: ${flagLabel})। কাউন্সেলিংয়ের সময় যোগ্যতা নিশ্চিত করা হবে।`
       : currentLang === "hi"
