@@ -3,7 +3,7 @@
  * eligibility checker, 5 WB Target Districts filter, Live Street View switcher,
  * privacy-safe Lead Form + CSV export matching MOBILISATION_LEADS.
  */
-const WEBHOOK_URL = "";
+const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzhVm7Tmaf2y3a5FgcEAVBU8XvAS3uP2uGHPfgpvAApntDML453vM8aYgZNXgaac1Gd/exec";
 const STORAGE_KEY = "ddugky_wb_leads_v1";
 
 const I18N = {
@@ -106,7 +106,7 @@ const I18N = {
     btn_pdf_receipt: "Save Form as PDF Receipt",
     btn_export_pdf: "Save Leads PDF",
     btn_export: "Export Leads CSV",
-    privacy_note: "Privacy Safe: No Aadhaar or bank details are collected on this website. Local entries are saved in your browser and can be exported as CSV for the team's MOBILISATION_LEADS tracker.",
+    privacy_note: "Privacy Safe: No Aadhaar or bank details are collected on this website. Your enquiry is saved securely to the official DDU-GKY WB database (plus local PDF receipt backup).",
     faq_kicker: "06 · Questions",
     faq_title: 'Frequently Asked <span class="info-text">Questions</span>',
     fq1_q: "Is there any fee for registration, training, or hostel?",
@@ -233,7 +233,7 @@ const I18N = {
     btn_pdf_receipt: "फॉर्म PDF रसीद सेव करें",
     btn_export_pdf: "PDF सेव करें",
     btn_export: "CSV एक्सपोर्ट करें",
-    privacy_note: "सुरक्षित गोपनीयता: इस वेबसाइट पर आधार या बैंक विवरण नहीं लिया जाता। प्रविष्टियां आपके ब्राउज़र में सुरक्षित रहती हैं और टीम के MOBILISATION_LEADS ट्रैकर के लिए CSV में डाउनलोड हो सकती हैं।",
+    privacy_note: "सुरक्षित गोपनीयता: इस वेबसाइट पर आधार या बैंक विवरण नहीं लिया जाता। आपकी जानकारी सुरक्षित रूप से आधिकारिक DDU-GKY WB डेटाबेस में सेव होती है (और PDF रसीद भी डाउनलोड कर सकते हैं)।",
     faq_kicker: "06 · अक्सर पूछे जाने वाले सवाल",
     faq_title: 'सामान्य <span class="info-text">सवाल-जवाब</span>',
     fq1_q: "क्या रजिस्ट्रेशन, ट्रेनिंग या हॉस्टल की कोई फीस है?",
@@ -360,7 +360,7 @@ const I18N = {
     btn_pdf_receipt: "ফর্ম PDF রসিদ সেভ করুন",
     btn_export_pdf: "PDF সেভ করুন",
     btn_export: "CSV এক্সপোর্ট করুন",
-    privacy_note: "গোপনীয়তা সুরক্ষিত: এই ওয়েবসাইটে আধার বা ব্যাংকের তথ্য নেওয়া হয় না। তথ্য আপনার ব্রাউজারে সেভ থাকে এবং টিমের MOBILISATION_LEADS ট্র্যাকারের জন্য CSV আকারে ডাউনলোড করা যায়।",
+    privacy_note: "গোপনীয়তা সুরক্ষিত: এই ওয়েবসাইটে আধার বা ব্যাংকের তথ্য নেওয়া হয় না। আপনার তথ্য নিরাপদে সরকারি DDU-GKY WB ডাটাবেসে সেভ হয় (এবং PDF রসিদও ডাউনলোড করা যায়)।",
     faq_kicker: "06 · সাধারণ প্রশ্ন",
     faq_title: 'প্রায়শই জিজ্ঞাসিত <span class="info-text">প্রশ্নাবলি</span>',
     fq1_q: "রেজিস্ট্রেশন, প্রশিক্ষণ বা হোস্টেলের জন্য কি কোনো ফি লাগে?",
