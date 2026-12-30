@@ -8,7 +8,7 @@
   <meta name="description" content="Free residential GSA skill training under DDU-GKY for 5 West Bengal target districts (Alipurduar, Cooch Behar, Malda, Uttar Dinajpur, Darjeeling). Center at Balai Gachh, WB 735135." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -46,10 +46,11 @@
     </nav>
 
     <div class="nav-actions">
-      <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch language between English and Hindi">
-        <span class="lang-pill active" data-opt="en">EN</span>
-        <span class="lang-pill" data-opt="hi">हिं</span>
-      </button>
+      <div id="lang-toggle" class="lang-btn" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-pill active" data-opt="en" aria-pressed="true" aria-label="English">EN</button>
+        <button type="button" class="lang-pill" data-opt="hi" aria-pressed="false" aria-label="Hindi">हिं</button>
+        <button type="button" class="lang-pill" data-opt="bn" aria-pressed="false" aria-label="Bengali">বাং</button>
+      </div>
       <a href="#apply" class="btn btn-gold btn-sm nav-apply-btn" data-i18n="nav_cta">Apply Free</a>
       <button type="button" id="menu-toggle" class="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
         <span></span><span></span><span></span>

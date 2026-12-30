@@ -67,8 +67,8 @@
   --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.28);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-hero: cubic-bezier(0.82, 0, 0.3, 1);
-  --font-display: "Outfit", "Noto Sans Devanagari", system-ui, sans-serif;
-  --font-body: "Poppins", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-display: "Outfit", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-body: "Poppins", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
 }
 
 /* Base Reset */
@@ -93,14 +93,20 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-html[data-lang="hi"] body { line-height: 1.7; }
+html[data-lang="hi"] body,
+html[data-lang="bn"] body { line-height: 1.72; }
 html[data-lang="hi"] h1,
 html[data-lang="hi"] h2,
 html[data-lang="hi"] h3,
 html[data-lang="hi"] .kicker,
-html[data-lang="hi"] .eyebrow {
+html[data-lang="hi"] .eyebrow,
+html[data-lang="bn"] h1,
+html[data-lang="bn"] h2,
+html[data-lang="bn"] h3,
+html[data-lang="bn"] .kicker,
+html[data-lang="bn"] .eyebrow {
   letter-spacing: 0 !important;
-  line-height: 1.32;
+  line-height: 1.38;
 }
 
 h1, h2, h3 {
@@ -284,20 +290,25 @@ img {
   border-radius: var(--r-sm);
   border: 1px solid var(--line-strong);
   background: rgba(255, 255, 255, 0.04);
-  color: var(--text-secondary);
-  cursor: pointer;
-  font-family: inherit;
-  font-size: var(--fs-xs);
-  font-weight: 600;
   min-height: 38px;
 }
 .lang-pill {
-  padding: 5px 9px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  padding: 5px 8px;
+  min-height: 30px;
   border-radius: 7px;
+  white-space: nowrap;
   transition-property: background-color, color;
   transition-duration: 160ms;
   transition-timing-function: ease-out;
 }
+.lang-pill:hover { color: var(--text-primary); }
 .lang-pill.active {
   background: rgba(245, 185, 66, 0.22);
   color: var(--accent-bright);
@@ -1238,7 +1249,10 @@ main, .footer { position: relative; z-index: 2; }
   .footer-inner { justify-content: center; }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 420px) {
   .brand-text small { display: none; }
+  .lang-pill { padding: 5px 6px; font-size: 0.72rem; }
+}
+@media (max-width: 380px) {
   .locations-grid { grid-template-columns: 1fr; }
 }

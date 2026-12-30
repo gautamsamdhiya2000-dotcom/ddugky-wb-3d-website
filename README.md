@@ -1,6 +1,6 @@
 # DDU-GKY West Bengal · 3D Satellite Website
 
-Interactive, mobile-responsive, bilingual (**English / हिन्दी**) website for the **DDU-GKY** free residential GSA skill-training program serving the **5 West Bengal target districts**:
+Interactive, mobile-responsive, trilingual (**English / हिन्दी / বাংলা**) website for the **DDU-GKY** free residential GSA skill-training program serving the **5 West Bengal target districts**:
 `Alipurduar` · `Cooch Behar` · `Malda` · `Uttar Dinajpur` · `Darjeeling (incl. Siliguri)`
 
 - **Center Building Location:** Balai Gachh (`HGP4+98Q`), Majhiali GP, Rajganj Block, Jalpaiguri, West Bengal `735135` (`26.585853° N, 88.506155° E`)

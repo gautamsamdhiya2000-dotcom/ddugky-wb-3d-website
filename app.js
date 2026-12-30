@@ -257,6 +257,131 @@ const I18N = {
     foot_note: "फ्री GSA आवासीय स्किल ट्रेनिंग · 5 लक्षित जिले",
     foot_priv: "NASA Blue Marble · Satellite Tiles © Esri · Three.js",
   },
+  bn: {
+    nav_sub: "বলাই গাছ · ৫টি জেলা",
+    nav_program: "প্রোগ্রাম",
+    nav_eligibility: "যোগ্যতা",
+    nav_locations: "৫টি জেলা",
+    nav_streetview: "স্ট্রিট ভিউ",
+    nav_faq: "প্রশ্নোত্তর",
+    nav_cta: "বিনামূল্যে আবেদন",
+    hero_badge: "নতুন ব্যাচে ভর্তি চলছে · পশ্চিমবঙ্গের ৫টি জেলা",
+    hero_title: 'বিনামূল্যে আবাসিক <span class="accent-text">GSA</span> প্রশিক্ষণে গড়ে তুলুন আপনার ভবিষ্যৎ',
+    hero_desc: "নিচে স্ক্রল করে NASA স্যাটেলাইট গ্লোব থেকে সরাসরি আমাদের বলাই গাছ কেন্দ্র (WB 735135) পর্যন্ত লাইভ জুম দেখুন — বিনামূল্যে প্রশিক্ষণ, হোস্টেল, খাবার ও প্লেসমেন্ট সহায়তা।",
+    hero_cta_primary: "বিনামূল্যে রেজিস্টার করুন",
+    hero_cta_map: "বিল্ডিং ও স্ট্রিট ভিউ দেখুন",
+    hero_cta_secondary: "যোগ্যতা যাচাই করুন",
+    vid_badge: "DDU-GKY · উত্তরবঙ্গ ভিডিও",
+    vid_sound_on: "সাউন্ড চালু করুন",
+    vid_sound_off: "অডিও বন্ধ করুন",
+    hl_fee: "প্রশিক্ষণ ও হোস্টেল ফি",
+    hl_age: "বয়সসীমা (বছর)",
+    hl_districts: "নির্বাচিত জেলা (পশ্চিমবঙ্গ)",
+    scroll_hint: "স্পেস থেকে বিল্ডিং পর্যন্ত জুম করতে স্ক্রল করুন",
+    prog_kicker: "01 · আপনি কী কী পাবেন",
+    prog_title: '<span class="accent-text">GSA</span> আবাসিক ব্যাচে সব সুবিধা বিনামূল্যে',
+    prog_desc: "গ্রামীণ যুবক-যুবতীরা যাতে কোনো আর্থিক চাপ ছাড়াই দক্ষতা বৃদ্ধি ও চাকরির প্রস্তুতিতে সম্পূর্ণ মনোযোগ দিতে পারেন।",
+    f1_t: "100% বিনামূল্যে দক্ষতা প্রশিক্ষণ",
+    f1_d: "ক্লাসরুম শিক্ষা, সফট স্কিল ও প্র্যাকটিক্যাল ট্রেনিং সহ চাকরি-উপযোগী GSA পাঠ্যক্রম।",
+    f2_t: "বিনামূল্যে আবাসিক হোস্টেল",
+    f2_d: "নিরাপদ হোস্টেল ব্যবস্থা, নিয়মিত রুটিন, হাজিরা ট্র্যাকিং ও ওয়ার্ডেন সহায়তা।",
+    f3_t: "প্রতিদিন বিনামূল্যে খাবার",
+    f3_d: "সম্পূর্ণ আবাসিক প্রশিক্ষণের সময় পুষ্টিকর ও সুষম খাবার সম্পূর্ণ বিনামূল্যে।",
+    f4_t: "ইউনিফর্ম ও স্টাডি কিট",
+    f4_d: "ব্যাচে যোগদানের পর প্রয়োজনীয় পড়াশোনার সামগ্রী ও ইউনিফর্ম সহায়তা।",
+    f5_t: "স্বীকৃত সার্টিফিকেট সহায়তা",
+    f5_d: "প্রশিক্ষণ ও প্রয়োজনীয় উপস্থিতি সম্পন্ন হলে অ্যাসেসমেন্ট ও সার্টিফিকেট নির্দেশনা।",
+    f6_t: "প্লেসমেন্ট নির্দেশনা",
+    f6_d: "ইন্টারভিউ প্রস্তুতি, ক্যারিয়ার কাউন্সেলিং এবং কোর্স শেষে চাকরির সহায়তা।",
+    elig_kicker: "02 · দ্রুত যাচাই",
+    elig_title: '১০ সেকেন্ডে আপনার <span class="info-text">যোগ্যতা</span> যাচাই করুন',
+    elig_desc: "ফর্ম পূরণের আগে নিচের তিনটি সহজ প্রশ্নের উত্তর দিন। চূড়ান্ত নথি যাচাই কাউন্সেলিং ক্যাম্পে হবে।",
+    eq1: "১. আপনার বয়স কি ১৮ থেকে ৩৫ বছরের মধ্যে?",
+    eq2: "২. আপনি কি আলিপুরদুয়ার, কোচবিহার, মালদা, উত্তর দিনাজপুর বা দার্জিলিং (WB) থেকে?",
+    eq3: "৩. কাউন্সেলিংয়ের জন্য সাধারণ পরিচয়পত্র ও শিক্ষাগত নথি কি প্রস্তুত আছে?",
+    yes: "হ্যাঁ",
+    no: "না",
+    collecting: "সংগ্রহ করছি",
+    elig_prompt: "আপনার প্রস্তুতি দেখতে উপরের উত্তরগুলি বেছে নিন।",
+    elig_ok: "দারুণ! আপনি যোগ্য বলে মনে হচ্ছে — নিচের ফ্রি ফর্মটি পূরণ করুন, ২৪ ঘণ্টার মধ্যে আমাদের টিম যোগাযোগ করবে।",
+    elig_warn: "তবুও নিচে রেজিস্টার করুন — আমাদের কাউন্সেলর আপনার সঠিক যোগ্যতা ও নথিপত্রে সাহায্য করবেন।",
+    jour_kicker: "03 · ভর্তির প্রক্রিয়া",
+    jour_title: '<span class="accent-text">প্রথম ব্যাচে</span> যুক্ত হওয়ার ৪টি সহজ ধাপ',
+    jour_desc: "স্বচ্ছ ও নিরাপদ প্রক্রিয়া — কোনো ফি নেই, অনলাইনে কোনো আধার নম্বর নেওয়া হয় না।",
+    s1_t: "অনলাইন অনুসন্ধান",
+    s1_d: "নিচে শুধুমাত্র নাম, মোবাইল নম্বর, বয়স, জেলা ও শিক্ষাগত যোগ্যতা দিন।",
+    s2_t: "বিনামূল্যে কাউন্সেলিং কল",
+    s2_d: "২৪ ঘণ্টার মধ্যে আমাদের টিম কল করে ব্যাচ ও হোস্টেলের বিস্তারিত জানাবে।",
+    s3_t: "অফলাইন নথি যাচাই",
+    s3_d: "কাউন্সেলিং ক্যাম্পে আসল পরিচয়পত্র, রেশন/পরিবারের প্রমাণ ও মার্কশিট নিয়ে আসুন।",
+    s4_t: "ব্যাচ ও হোস্টেলে যোগদান",
+    s4_d: "বলাই গাছ কেন্দ্রে ভর্তি সম্পন্ন করে আপনার বেড ও ট্রেনিং কিট নিয়ে শুরু করুন।",
+    loc_kicker: "04 · ছাত্রছাত্রী ভর্তির এলাকা",
+    loc_title: '<span class="info-text">উত্তরবঙ্গের</span> ৫টি নির্বাচিত জেলা',
+    loc_desc: "সরকারি DDU-GKY পশ্চিমবঙ্গ ম্যাপ অনুযায়ী এই ৫টি জেলার গ্রামীণ যুবক-যুবতীরা আবেদন করতে পারবেন।",
+    loc_all: "সব ৫টি জেলা",
+    d_alipurduar: "আলিপুরদুয়ার",
+    d_coochbehar: "কোচবিহার",
+    d_malda: "মালদা",
+    d_uttardinajpur: "উত্তর দিনাজপুর",
+    d_darjeeling: "দার্জিলিং (শিলিগুড়ি সহ)",
+    d_darjeeling_short: "দার্জিলিং",
+    form_kicker: "05 · বিনামূল্যে রেজিস্ট্রেশন",
+    form_title: 'কাউন্সেলিংয়ের জন্য আপনার <span class="accent-text">আসন নিশ্চিত</span> করুন',
+    form_desc: "এই ওয়েবসাইটে কোনো আধার নম্বর নেওয়া হয় না — সমস্ত নথি শুধুমাত্র কাউন্সেলিংয়ে যাচাই করা হয়।",
+    lbl_name: "প্রার্থীর পূর্ণ নাম",
+    lbl_phone: "মোবাইল নম্বর (১০ সংখ্যা)",
+    lbl_age: "বয়স (বছর)",
+    lbl_gender: "লিঙ্গ",
+    lbl_district: "নির্বাচিত জেলা",
+    lbl_block: "ব্লক / এলাকা",
+    lbl_qual: "সর্বোচ্চ শিক্ষাগত যোগ্যতা",
+    lbl_interest: "পছন্দের ক্ষেত্র",
+    opt_select: "বেছে নিন",
+    opt_select_dist: "আগে জেলা বেছে নিন",
+    opt_female: "মহিলা",
+    opt_male: "পুরুষ",
+    opt_other: "অন্যান্য",
+    opt_q8: "৮ম শ্রেণি পাস",
+    opt_q10: "মাধ্যমিক (১০ম) পাস",
+    opt_q12: "উচ্চমাধ্যমিক (১২শ) পাস",
+    opt_qgrad: "স্নাতক / তার উপরে",
+    opt_int_gsa: "GSA আবাসিক ব্যাচ",
+    opt_int_counsel: "আগে ফ্রি কাউন্সেলিং চাই",
+    opt_other_gp: "অন্য গ্রাম / গ্রাম পঞ্চায়েত",
+    ph_name: "পূর্ণ নাম লিখুন",
+    ph_phone: "যেমন 98XXXXXXXX",
+    ph_age: "১৮ থেকে ৩৫ বছর",
+    btn_submit: "বিনামূল্যে আবেদন পাঠান",
+    btn_export: "CSV এক্সপোর্ট করুন",
+    privacy_note: "গোপনীয়তা সুরক্ষিত: এই ওয়েবসাইটে আধার বা ব্যাংকের তথ্য নেওয়া হয় না। তথ্য আপনার ব্রাউজারে সেভ থাকে এবং টিমের MOBILISATION_LEADS ট্র্যাকারের জন্য CSV আকারে ডাউনলোড করা যায়।",
+    faq_kicker: "06 · সাধারণ প্রশ্ন",
+    faq_title: 'প্রায়শই জিজ্ঞাসিত <span class="info-text">প্রশ্নাবলি</span>',
+    fq1_q: "রেজিস্ট্রেশন, প্রশিক্ষণ বা হোস্টেলের জন্য কি কোনো ফি লাগে?",
+    fq1_a: "না। যোগ্য প্রার্থীদের জন্য DDU-GKY প্রশিক্ষণ, আবাসিক হোস্টেল, প্রতিদিনের খাবার এবং পড়াশোনার সহায়তা সম্পূর্ণ বিনামূল্যে।",
+    fq2_q: "এই ওয়েবসাইটে কি আধার কার্ড আপলোড করতে হবে?",
+    fq2_a: "না। আপনার নিরাপত্তার জন্য অনলাইন ফর্মে আধার নেওয়া হয় না। যাচাই শুধুমাত্র অফলাইন কাউন্সেলিংয়ে হয়।",
+    fq3_q: "কোন কোন জেলার ছাত্রছাত্রীরা আবেদন করতে পারবেন?",
+    fq3_a: "পশ্চিমবঙ্গের ৫টি নির্বাচিত জেলার (আলিপুরদুয়ার, কোচবিহার, মালদা, উত্তর দিনাজপুর ও দার্জিলিং/শিলিগুড়ি) ১৮–৩৫ বছর বয়সী গ্রামীণ যুবক-যুবতীরা।",
+    fq4_q: "আবাসিক প্রশিক্ষণ কেন্দ্রটি কোথায় অবস্থিত?",
+    fq4_a: "বলাই গাছ (HGP4+98Q), মাঝিয়ালি GP, রাজগঞ্জ ব্লক, জলপাইগুড়ি, পশ্চিমবঙ্গ 735135 — নিচের স্ট্রিট ভিউতে বিল্ডিং লোকেশন দেখুন।",
+    sv_kicker: "07 · আগমন · স্ট্রিট ভিউ ও বিল্ডিং",
+    sv_title: 'আপনি পৌঁছে গেছেন <span class="accent-text">বলাই গাছ কেন্দ্রে</span>',
+    sv_desc: "লাইভ স্যাটেলাইট বিল্ডিং ম্যাপ ও Google Street View 360° মোডের মধ্যে পরিবর্তন করুন, অথবা সরাসরি Google Maps-এ পথনির্দেশ দেখুন।",
+    sv_tab_sat: "লাইভ বিল্ডিং স্যাটেলাইট",
+    sv_tab_pano: "স্ট্রিট ভিউ 360°",
+    sv_launch: "সরাসরি স্ট্রিট ভিউ খুলুন",
+    sv_pano_note: 'গ্রামীণ এলাকায় Street View ফাঁকা দেখালে "সরাসরি স্ট্রিট ভিউ খুলুন" ক্লিক করুন অথবা স্যাটেলাইট বিল্ডিং ম্যাপ দেখুন।',
+    cs_kicker: "সঠিক কেন্দ্র বিল্ডিং GPS",
+    cs_title: "DDU-GKY কেন্দ্র · বলাই গাছ",
+    cs_area: "HGP4+98Q, বলাই গাছ, মাঝিয়ালি GP, রাজগঞ্জ, জলপাইগুড়ি, পশ্চিমবঙ্গ 735135",
+    cs_open_map: "Maps-এ পথনির্দেশ",
+    sv_photo_hint: "টিপস: আপনার বিল্ডিংয়ের সামনের দিনের আলোয় তোলা ছবি পাঠালে সেটি সরাসরি এখানে স্ট্রিট ভিউয়ের পাশে যুক্ত করা হবে।",
+    note_target: "নির্বাচিত ভর্তির ব্লক",
+    foot_title: "DDU-GKY · বলাই গাছ কেন্দ্র (পশ্চিমবঙ্গ)",
+    foot_note: "বিনামূল্যে GSA আবাসিক দক্ষতা প্রশিক্ষণ · ৫টি জেলা",
+    foot_priv: "NASA Blue Marble · Satellite Tiles © Esri · Three.js",
+  },
 };
 
 const DIST_META = {
@@ -318,7 +443,22 @@ const FLAG_LABELS = {
     OVER_35_REVIEW: "35 से अधिक — समीक्षा",
     DUP_PHONE_REVIEW: "डुप्लीकेट नंबर — समीक्षा",
   },
+  bn: {
+    ELIGIBLE: "যোগ্য",
+    UNDER_18_REVIEW: "১৮ বছরের কম — পর্যালোচনা",
+    OVER_35_REVIEW: "৩৫ বছরের বেশি — পর্যালোচনা",
+    DUP_PHONE_REVIEW: "ডুপ্লিকেট নম্বর — পর্যালোচনা",
+  },
 };
+
+const LANG_KEY = "ddugky_wb_lang_v1";
+const BANGLA_DIGITS = "০১২৩৪৫৬৭৮৯";
+function banglaToAsciiDigits(text) {
+  return String(text || "").replace(/[০-৯]/g, (d) => String(BANGLA_DIGITS.indexOf(d)));
+}
+function nfc(text) {
+  return typeof text === "string" && text.normalize ? text.normalize("NFC") : String(text || "");
+}
 
 let currentLang = "en";
 let currentDistFilter = "all";
@@ -347,20 +487,24 @@ function populateBlockSelect() {
 }
 
 function applyLang(lang) {
+  if (!I18N[lang]) lang = "en";
   currentLang = lang;
+  try { localStorage.setItem(LANG_KEY, lang); } catch {}
   document.documentElement.setAttribute("data-lang", lang);
   document.documentElement.lang = lang;
   const dict = I18N[lang];
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
-    if (dict[key] !== undefined) el.innerHTML = dict[key];
+    if (dict[key] !== undefined) el.innerHTML = nfc(dict[key]);
   });
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
     const key = el.getAttribute("data-i18n-placeholder");
-    if (dict[key] !== undefined) el.setAttribute("placeholder", dict[key]);
+    if (dict[key] !== undefined) el.setAttribute("placeholder", nfc(dict[key]));
   });
   document.querySelectorAll(".lang-pill").forEach((p) => {
-    p.classList.toggle("active", p.getAttribute("data-opt") === lang);
+    const active = p.getAttribute("data-opt") === lang;
+    p.classList.toggle("active", active);
+    p.setAttribute("aria-pressed", String(active));
   });
   renderLocations(currentDistFilter);
   populateBlockSelect();
@@ -387,6 +531,14 @@ const VIDEO_SHOT_CAPTIONS = {
     "सुरक्षित हॉस्टल व मुफ्त भोजन",
     "मान्यता प्राप्त सर्टिफिकेट",
     "करियर व प्लेसमेंट सहायता",
+  ],
+  bn: [
+    "উত্তরবঙ্গ আবাসিক ক্যাম্পাস",
+    "100% বিনামূল্যে দক্ষতা প্রশিক্ষণ",
+    "প্র্যাকটিক্যাল চাকরির প্রশিক্ষণ",
+    "নিরাপদ হোস্টেল ও বিনামূল্যে খাবার",
+    "স্বীকৃত সার্টিফিকেট সহায়তা",
+    "ক্যারিয়ার ও প্লেসমেন্ট সহায়তা",
   ],
 };
 const heroVideo = document.getElementById("hero-video");
@@ -484,9 +636,15 @@ if (window.DDUGKY_CENTER) {
   if (svLaunchEl) svLaunchEl.href = cc.streetViewUrl;
 }
 
-document.getElementById("lang-toggle").addEventListener("click", () => {
-  applyLang(currentLang === "en" ? "hi" : "en");
+document.querySelectorAll(".lang-pill").forEach((btn) => {
+  btn.addEventListener("click", () => applyLang(btn.getAttribute("data-opt")));
 });
+
+// Restore saved language preference safely
+try {
+  const saved = localStorage.getItem(LANG_KEY);
+  if (saved && I18N[saved] && saved !== "en") applyLang(saved);
+} catch {}
 
 // Mobile Hamburger Menu Drawer
 const menuToggle = document.getElementById("menu-toggle");
@@ -618,8 +776,12 @@ function saveLeads(list) {
 }
 function updateLeadCount() {
   const count = getLeads().length;
-  document.getElementById("lead-count").textContent =
-    currentLang === "hi" ? `ब्राउज़र में सेव: ${count}` : `Saved locally: ${count}`;
+  const label = currentLang === "bn"
+    ? `ব্রাউজারে সেভ করা: ${count}`
+    : currentLang === "hi"
+      ? `ब्राउज़र में सेव: ${count}`
+      : `Saved locally: ${count}`;
+  document.getElementById("lead-count").textContent = nfc(label);
 }
 updateLeadCount();
 
@@ -652,17 +814,26 @@ leadForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   clearInvalidFields();
   const data = Object.fromEntries(new FormData(leadForm).entries());
-  const name = (data.candidate_name || "").trim();
-  const phone = (data.phone || "").replace(/\D/g, "");
-  const age = Number(data.age);
+  const name = nfc((data.candidate_name || "").trim());
+  const phone = banglaToAsciiDigits(data.phone || "").replace(/\D/g, "");
+  const age = Number(banglaToAsciiDigits(data.age || ""));
 
-  if (name.length < 2) return markInvalid(document.getElementById("f-name"), currentLang === "hi" ? "कृपया पूरा नाम लिखें।" : "Please enter candidate full name.");
-  if (!/^[6-9]\d{9}$/.test(phone)) return markInvalid(document.getElementById("f-phone"), currentLang === "hi" ? "कृपया सही 10 अंकों का मोबाइल नंबर लिखें।" : "Please enter a valid 10-digit Indian mobile number.");
-  if (!age || age < 14 || age > 60) return markInvalid(document.getElementById("f-age"), currentLang === "hi" ? "कृपया सही उम्र (14–60) दर्ज करें।" : "Please enter a valid age.");
-  if (!data.gender) return markInvalid(document.getElementById("f-gender"), currentLang === "hi" ? "कृपया लिंग चुनें।" : "Please select gender.");
-  if (!data.district) return markInvalid(document.getElementById("f-district"), currentLang === "hi" ? "कृपया जिला चुनें।" : "Please select target district.");
-  if (!data.block) return markInvalid(document.getElementById("f-block"), currentLang === "hi" ? "कृपया ब्लॉक चुनें।" : "Please select block / area.");
-  if (!data.qualification) return markInvalid(document.getElementById("f-qual"), currentLang === "hi" ? "कृपया योग्यता चुनें।" : "Please select qualification.");
+  const errMsg = {
+    name: { en: "Please enter candidate full name.", hi: "कृपया पूरा नाम लिखें।", bn: "অনুগ্রহ করে প্রার্থীর পূর্ণ নাম লিখুন।" },
+    phone: { en: "Please enter a valid 10-digit Indian mobile number.", hi: "कृपया सही 10 अंकों का मोबाइल नंबर लिखें।", bn: "অনুগ্রহ করে সঠিক ১০ সংখ্যার মোবাইল নম্বর লিখুন।" },
+    age: { en: "Please enter a valid age.", hi: "कृपया सही उम्र (14–60) दर्ज करें।", bn: "অনুগ্রহ করে সঠিক বয়স (১৪–৬০) লিখুন।" },
+    gender: { en: "Please select gender.", hi: "कृपया लिंग चुनें।", bn: "অনুগ্রহ করে লিঙ্গ নির্বাচন করুন।" },
+    district: { en: "Please select target district.", hi: "कृपया जिला चुनें।", bn: "অনুগ্রহ করে নির্বাচিত জেলা বেছে নিন।" },
+    block: { en: "Please select block / area.", hi: "कृपया ब्लॉक चुनें।", bn: "অনুগ্রহ করে ব্লক / এলাকা বেছে নিন।" },
+    qual: { en: "Please select qualification.", hi: "कृपया योग्यता चुनें।", bn: "অনুগ্রহ করে শিক্ষাগত যোগ্যতা বেছে নিন।" },
+  };
+  if (name.length < 2) return markInvalid(document.getElementById("f-name"), nfc(errMsg.name[currentLang]));
+  if (!/^[6-9]\d{9}$/.test(phone)) return markInvalid(document.getElementById("f-phone"), nfc(errMsg.phone[currentLang]));
+  if (!age || age < 14 || age > 60) return markInvalid(document.getElementById("f-age"), nfc(errMsg.age[currentLang]));
+  if (!data.gender) return markInvalid(document.getElementById("f-gender"), nfc(errMsg.gender[currentLang]));
+  if (!data.district) return markInvalid(document.getElementById("f-district"), nfc(errMsg.district[currentLang]));
+  if (!data.block) return markInvalid(document.getElementById("f-block"), nfc(errMsg.block[currentLang]));
+  if (!data.qualification) return markInvalid(document.getElementById("f-qual"), nfc(errMsg.qual[currentLang]));
 
   const leads = getLeads();
   const isDupPhone = leads.some((l) => l.phone === phone);
@@ -703,21 +874,32 @@ leadForm.addEventListener("submit", async (e) => {
   blockSelect.innerHTML = `<option value="">${I18N[currentLang].opt_select_dist}</option>`;
 
   if (eligFlag === "ELIGIBLE") {
-    showFeedback("ok", currentLang === "hi"
-      ? `धन्यवाद ${name}! आपकी फ्री पूछताछ दर्ज हो गई (ID: ${record.lead_id})। हमारी टीम 24 घंटे में संपर्क करेगी।`
-      : `Thank you ${name}! Your free enquiry is saved (ID: ${record.lead_id}). Our team will follow up within 24 hours.`);
+    const okMsg = currentLang === "bn"
+      ? `ধন্যবাদ ${name}! আপনার বিনামূল্যে অনুসন্ধান জমা হয়েছে (ID: ${record.lead_id})। ২৪ ঘণ্টার মধ্যে আমাদের টিম যোগাযোগ করবে।`
+      : currentLang === "hi"
+        ? `धन्यवाद ${name}! आपकी फ्री पूछताछ दर्ज हो गई (ID: ${record.lead_id})। हमारी टीम 24 घंटे में संपर्क करेगी।`
+        : `Thank you ${name}! Your free enquiry is saved (ID: ${record.lead_id}). Our team will follow up within 24 hours.`;
+    showFeedback("ok", nfc(okMsg));
   } else {
     const flagLabel = FLAG_LABELS[currentLang][eligFlag] || eligFlag;
-    showFeedback("warn", currentLang === "hi"
-      ? `जानकारी दर्ज हुई (ID: ${record.lead_id} · स्थिति: ${flagLabel})। काउंसलिंग के समय पात्रता की पुष्टि की जाएगी।`
-      : `Enquiry saved (ID: ${record.lead_id} · Status: ${flagLabel}). Our counsellor will verify eligibility during follow-up.`);
+    const warnMsg = currentLang === "bn"
+      ? `তথ্য জমা হয়েছে (ID: ${record.lead_id} · অবস্থা: ${flagLabel})। কাউন্সেলিংয়ের সময় যোগ্যতা নিশ্চিত করা হবে।`
+      : currentLang === "hi"
+        ? `जानकारी दर्ज हुई (ID: ${record.lead_id} · स्थिति: ${flagLabel})। काउंसलिंग के समय पात्रता की पुष्टि की जाएगी।`
+        : `Enquiry saved (ID: ${record.lead_id} · Status: ${flagLabel}). Our counsellor will verify eligibility during follow-up.`;
+    showFeedback("warn", nfc(warnMsg));
   }
 });
 
 document.getElementById("export-csv-btn").addEventListener("click", () => {
   const leads = getLeads();
   if (!leads.length) {
-    return showFeedback("warn", currentLang === "hi" ? "अभी कोई सेव की गई लीड नहीं है।" : "No enquiries saved yet to export.");
+    const emptyMsg = currentLang === "bn"
+      ? "এক্সপোর্ট করার মতো কোনো সেভ করা তথ্য নেই।"
+      : currentLang === "hi"
+        ? "अभी कोई सेव की गई लीड नहीं है।"
+        : "No enquiries saved yet to export.";
+    return showFeedback("warn", nfc(emptyMsg));
   }
   const cols = ["lead_id", "submitted_at", "candidate_name", "phone", "age", "gender", "district", "block", "qualification", "interest", "eligibility_flag", "source"];
   const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;

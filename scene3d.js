@@ -30,7 +30,9 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
 
 function updateGeoHud(s) {
   if (!hudAlt || !hudLabel) return;
-  const hi = document.documentElement.getAttribute("data-lang") === "hi";
+  const lang = document.documentElement.getAttribute("data-lang") || "en";
+  const hi = lang === "hi";
+  const bn = lang === "bn";
   const latStr = `${CENTER_CONFIG.lat.toFixed(4)}° N`;
   const lonStr = `${CENTER_CONFIG.lon.toFixed(4)}° E`;
 
@@ -39,19 +41,19 @@ function updateGeoHud(s) {
   if (s < 0.20) {
     const km = Math.round(14200 - (s / 0.20) * 8200);
     altText = `ALT ${km.toLocaleString("en-US")} KM`;
-    label = hi ? "अंतरिक्ष दृश्य · भारत" : "SPACE ORBIT · INDIA";
+    label = bn ? "মহাকাশ দৃশ্য · ভারত" : hi ? "अंतरिक्ष दृश्य · भारत" : "SPACE ORBIT · INDIA";
   } else if (s < 0.34) {
     const km = Math.round(6000 - ((s - 0.20) / 0.14) * 5300);
     altText = `ALT ${km.toLocaleString("en-US")} KM`;
-    label = hi ? "पश्चिम बंगाल · 5 लक्षित जिले" : "WEST BENGAL · 5 TARGET DISTRICTS";
+    label = bn ? "পশ্চিমবঙ্গ · ৫টি নির্বাচিত জেলা" : hi ? "पश्चिम बंगाल · 5 लक्षित जिले" : "WEST BENGAL · 5 TARGET DISTRICTS";
   } else if (s < 0.54) {
     const km = Math.round(700 - ((s - 0.34) / 0.20) * 640);
     altText = `ALT ${km.toLocaleString("en-US")} KM`;
-    label = hi ? "उत्तर बंगाल · सैटेलाइट मैप" : "NORTH BENGAL · SATELLITE";
+    label = bn ? "উত্তরবঙ্গ · স্যাটেলাইট ম্যাপ" : hi ? "उत्तर बंगाल · सैटेलाइट मैप" : "NORTH BENGAL · SATELLITE";
   } else if (s < 0.70) {
     const km = Math.round(60 - ((s - 0.54) / 0.16) * 54);
     altText = `ALT ${km.toLocaleString("en-US")} KM`;
-    label = hi ? "राजगंज · बलाई गाछ कॉरिडोर" : "RAJGANJ · BALAI GACHH";
+    label = bn ? "রাজগঞ্জ · বলাই গাছ" : hi ? "राजगंज · बलाई गाछ कॉरिडोर" : "RAJGANJ · BALAI GACHH";
   } else if (s < 0.84) {
     const m = Math.round(6000 - ((s - 0.70) / 0.14) * 5200);
     altText = `ALT ${m.toLocaleString("en-US")} M`;
@@ -59,11 +61,11 @@ function updateGeoHud(s) {
   } else {
     const m = Math.round(800 - ((Math.min(1, s) - 0.84) / 0.16) * 620);
     altText = `STREET VIEW · ${m} M`;
-    label = hi ? `बिल्डिंग दृश्य · ${latStr}, ${lonStr}` : `BUILDING VIEW · ${latStr}, ${lonStr}`;
+    label = bn ? `বিল্ডিং দৃশ্য · ${latStr}, ${lonStr}` : hi ? `बिल्डिंग दृश्य · ${latStr}, ${lonStr}` : `BUILDING VIEW · ${latStr}, ${lonStr}`;
   }
 
   hudAlt.textContent = altText;
-  hudLabel.textContent = label;
+  hudLabel.textContent = label.normalize ? label.normalize("NFC") : label;
 }
 
 function startFallback2D() {
