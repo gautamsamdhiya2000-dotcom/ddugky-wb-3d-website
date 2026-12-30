@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gautamsamdhiya2000-dotcom.github.io/ddugky-wb-3d-website/sitemap.xml
