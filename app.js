@@ -3,7 +3,7 @@
  * eligibility checker, 5 WB Target Districts filter, Live Street View switcher,
  * privacy-safe Lead Form + CSV export matching MOBILISATION_LEADS.
  */
-const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzbga3_g4KSXjp-W1ihJuBpzBvVTp-2OxWly9WNcDB8CcPZ_V-5lraoBQib20s6tuQn/exec";
+const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbycZntsof4V5M7ArVADdxd2mI9x6yFrNC-7fjbqRed07O3iR_AgLTLw1MBiC9JrB0_Y/exec";
 const STORAGE_KEY = "ddugky_wb_leads_v1";
 
 const I18N = {
